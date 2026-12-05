@@ -26,7 +26,7 @@ def test_documentos_devuelve_catalogo():
     datos = respuesta.get_json()
     assert respuesta.status_code == 200
     assert datos["total"] == len(datos["documentos"])
-    assert datos["total"] > 0
+    assert datos["total"] == 10
 
 
 def test_documentos_incluyen_categoria():
