@@ -1,0 +1,18 @@
+# Variables de entorno reales (pueden contener datos sensibles)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Terraform (por si se usa en practicas relacionadas)
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/

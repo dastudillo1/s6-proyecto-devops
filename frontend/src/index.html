@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Catálogo de documentos</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #eef5ee; }
+    #estado { font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Catálogo de documentos</h1>
+  <p>Estado del servicio: <span id="estado">consultando...</span></p>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Título</th><th>Categoría</th><th>Versión</th></tr>
+    </thead>
+    <tbody id="tabla"></tbody>
+  </table>
+
+  <script>
+    // Consulta el estado de la API a través del proxy de Nginx.
+    fetch("/health")
+      .then(r => r.json())
+      .then(d => { document.getElementById("estado").textContent = d.status; })
+      .catch(() => { document.getElementById("estado").textContent = "sin conexión"; });
+
+    // Consulta el catálogo y lo muestra en la tabla.
+    fetch("/api/documentos")
+      .then(r => r.json())
+      .then(d => {
+        const tabla = document.getElementById("tabla");
+        d.documentos.forEach(doc => {
+          const fila = document.createElement("tr");
+          [doc.id, doc.titulo, doc.categoria, doc.version].forEach(valor => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+          });
+          tabla.appendChild(fila);
+        });
+      });
+  </script>
+</body>
+</html>
